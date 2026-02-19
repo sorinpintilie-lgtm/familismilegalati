@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Smile - clinică dentară</title>
+    <link rel="icon" type="image/png" href="bottom logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#BE0B24',
+                            cream: '#FDF6EB',
+                            light: '#FAFAFA'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .whatsapp-float {
+            position: fixed; bottom: 24px; right: 24px; z-index: 50;
+            display: flex; align-items: center; justify-content: center;
+            width: 60px; height: 60px; background: #25D366; color: white;
+            border-radius: 50%; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); background: #20bd5a; }
+        html { scroll-behavior: smooth; }
+
+        /* iOS Form Rendering Fixes */
+        input[type="date"], select {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            min-height: 50px;
+            box-sizing: border-box;
+        }
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%234B5563'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2em 1.2em;
+            padding-right: 2.5rem !important;
+        }
+        input[type="date"] {
+            display: flex;
+            align-items: center;
+        }
+        input[type="date"]::-webkit-date-and-time-value {
+            margin: 0;
+            padding: 0;
+            text-align: left;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans pt-[40px]">
+
+    <div class="fixed top-0 left-0 w-full h-[40px] bg-[#F2B94B] text-[#1F2933] z-[9999] border-b border-black/10 flex items-center text-[15px]">
+        <div class="hidden md:flex justify-between items-center w-full max-w-[1240px] mx-auto px-5">
+            <span>Concept demo • Conținut orientativ • Dezvoltat de sky.ro • <a href="mailto:dan.trifan@sky.ro" class="text-[#2F80ED] hover:opacity-80 transition">dan.trifan@sky.ro</a> • <a href="tel:+40720088880" class="text-[#2F80ED] hover:opacity-80 transition">+4 0720 088 880</a></span>
+            <a href="https://wa.me/40720088880" target="_blank" class="bg-[#2F80ED] text-white px-3.5 py-1 rounded-lg text-[14px] hover:opacity-85 transition">WhatsApp</a>
+        </div>
+        <div class="flex md:hidden justify-between items-center w-full px-2.5 text-[12px]">
+            <div class="truncate flex-shrink pr-2">Concept demo</div>
+            <div class="whitespace-nowrap flex-shrink-0 px-2 border-l border-black/20">Dezvoltat de sky.ro</div>
+            <div class="whitespace-nowrap flex-shrink-0 pl-2 border-l border-black/20"><a href="tel:+40720088880" class="text-[#2F80ED]">+4 0720 088 880</a></div>
+        </div>
+    </div>
+
+    <nav class="w-full bg-white/95 backdrop-blur-md border-b border-gray-100 sticky top-[40px] z-50">
+        <div class="container mx-auto px-6 md:px-12 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="clinica-dentara-logo-1.png" alt="Family Smile logo" class="h-10">
+            </div>
+            
+            <div class="hidden md:flex space-x-10 text-sm font-semibold text-gray-700">
+                <a href="#" class="flex flex-col items-center text-brand-red gap-1 hover:opacity-80 transition">
+                    <i class="fa-solid fa-house text-lg"></i>
+                    <span>Acasă</span>
+                </a>
+                <a href="#servicii" class="flex flex-col items-center hover:text-brand-red transition gap-1">
+                    <i class="fa-solid fa-tooth text-lg"></i>
+                    <span>Servicii</span>
+                </a>
+                <a href="#despre-noi" class="flex flex-col items-center hover:text-brand-red transition gap-1">
+                    <i class="fa-solid fa-circle-info text-lg"></i>
+                    <span>Despre noi</span>
+                </a>
+                <a href="#contact" class="flex flex-col items-center hover:text-brand-red transition gap-1">
+                    <i class="fa-solid fa-envelope text-lg"></i>
+                    <span>Contact</span>
+                </a>
+            </div>
+            
+            <!-- Desktop Programare button -->
+            <a href="#booking" class="hidden md:block bg-brand-red text-white px-8 py-2.5 rounded-full font-bold hover:bg-red-800 transition shadow-md">Programare</a>
+            
+            <!-- Mobile hamburger menu button -->
+            <button id="mobileMenuBtn" class="md:hidden flex flex-col justify-center items-center w-10 h-10 rounded-lg hover:bg-gray-100 transition" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-bars text-2xl text-gray-700" id="menuIcon"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile menu overlay -->
+        <div id="mobileMenu" class="md:hidden hidden absolute top-full left-0 w-full bg-white border-b border-gray-100 shadow-lg">
+            <div class="container mx-auto px-6 py-6 flex flex-col space-y-4">
+                <a href="#" onclick="toggleMobileMenu()" class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-gray-50 text-brand-red font-semibold transition">
+                    <i class="fa-solid fa-house text-lg w-6"></i>
+                    <span>Acasă</span>
+                </a>
+                <a href="#servicii" onclick="toggleMobileMenu()" class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-gray-50 text-gray-700 font-semibold transition">
+                    <i class="fa-solid fa-tooth text-lg w-6"></i>
+                    <span>Servicii</span>
+                </a>
+                <a href="#despre-noi" onclick="toggleMobileMenu()" class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-gray-50 text-gray-700 font-semibold transition">
+                    <i class="fa-solid fa-circle-info text-lg w-6"></i>
+                    <span>Despre noi</span>
+                </a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-gray-50 text-gray-700 font-semibold transition">
+                    <i class="fa-solid fa-envelope text-lg w-6"></i>
+                    <span>Contact</span>
+                </a>
+                <a href="#booking" onclick="toggleMobileMenu()" class="bg-brand-red text-white py-3 px-4 rounded-xl font-bold text-center hover:bg-red-800 transition mt-2">
+                    <i class="fa-solid fa-calendar-check mr-2"></i>
+                    Programare
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative w-full h-[500px] md:h-[650px] bg-brand-light rounded-b-[3rem] md:rounded-b-[4rem] overflow-hidden flex items-center shadow-sm">
+        <!-- Mobile hero image -->
+        <div class="absolute inset-0 bg-cover bg-center md:hidden" style="background-image: url('hero-mobile.jpg');"></div>
+        <!-- Desktop hero image -->
+        <div class="absolute inset-0 bg-cover bg-center hidden md:block" style="background-image: url('hero-clinic.jpg');"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-transparent"></div>
+        
+        <div class="container mx-auto px-6 md:px-12 lg:px-24 relative z-10">
+            <div class="md:w-2/3 lg:w-1/2">
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-brand-red leading-tight mb-6">
+                    Îngrijire dedicată<br>pentru orice vârstă.
+                </h1>
+                <p class="text-gray-700 text-lg font-medium mb-8 max-w-md">Oferim servicii stomatologice complete, moderne și fără durere pentru zâmbetul întregii familii.</p>
+            </div>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-6 md:px-12 lg:px-24 relative z-20 -mt-16 md:-mt-24 mb-16" id="booking">
+        <div class="bg-white rounded-[2rem] p-6 md:p-8 shadow-xl border border-gray-100 flex flex-col md:flex-row gap-6 items-end">
+            <div class="w-full md:w-1/4">
+                <label class="block text-sm font-bold text-gray-700 mb-2">Alege serviciul</label>
+                <select class="w-full h-[50px] px-4 rounded-xl border border-gray-200 bg-gray-50 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red font-medium text-gray-700">
+                    <option>Consult / control</option>
+                    <option>Igienizare profesională</option>
+                    <option>Estetică dentară</option>
+                    <option>Implantologie</option>
+                    <option>Ortodonție</option>
+                </select>
+            </div>
+            <div class="w-full md:w-1/4">
+                <label class="block text-sm font-bold text-gray-700 mb-2">Alege medicul (opțional)</label>
+                <select class="w-full h-[50px] px-4 rounded-xl border border-gray-200 bg-gray-50 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red font-medium text-gray-700">
+                    <option>Oricare medic disponibil</option>
+                    <option>Dr. Florentina Miron</option>
+                </select>
+            </div>
+            <div class="w-full md:w-1/4">
+                <label class="block text-sm font-bold text-gray-700 mb-2">Data dorită</label>
+                <input type="date" class="w-full h-[50px] px-4 rounded-xl border border-gray-200 bg-gray-50 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red font-medium text-gray-700">
+            </div>
+            <div class="w-full md:w-1/4">
+                <button class="w-full h-[50px] bg-brand-red text-white font-bold rounded-xl hover:bg-red-800 transition shadow-md">
+                    Caută programări
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <section class="bg-white py-12 text-center" id="servicii">
+        <div class="container mx-auto px-8 md:px-20 lg:px-32">
+            <h2 class="text-4xl font-extrabold text-brand-red mb-16">Serviciile noastre</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="flex flex-col items-center">
+                    <div class="w-24 h-24 rounded-full bg-brand-red flex items-center justify-center text-white mb-6 shadow-md text-4xl">
+                        <i class="fa-solid fa-tooth"></i>
+                    </div>
+                    <h3 class="font-bold text-brand-red text-xl mb-3">Stomatologie generală</h3>
+                    <p class="text-sm text-gray-700 leading-relaxed max-w-xs font-medium">Consultații de rutină, curățări profesionale și îngrijire preventivă.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-24 h-24 rounded-full bg-brand-red flex items-center justify-center text-white mb-6 shadow-md text-4xl">
+                        <i class="fa-regular fa-face-smile-beam"></i>
+                    </div>
+                    <h3 class="font-bold text-brand-red text-xl mb-3">Estetică dentară</h3>
+                    <p class="text-sm text-gray-700 leading-relaxed max-w-xs font-medium">Albire dentară, fațete și tratamente pentru un zâmbet perfect.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-24 h-24 rounded-full bg-brand-red flex items-center justify-center text-white mb-6 shadow-md text-4xl">
+                        <i class="fa-solid fa-teeth"></i>
+                    </div>
+                    <h3 class="font-bold text-brand-red text-xl mb-3">Ortodonție</h3>
+                    <p class="text-sm text-gray-700 leading-relaxed max-w-xs font-medium">Aparate dentare clasice și alignere transparente pentru mușcătură.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-24 h-24 rounded-full bg-brand-red flex items-center justify-center text-white mb-6 shadow-md text-4xl">
+                        <i class="fa-solid fa-hands-holding-circle"></i>
+                    </div>
+                    <h3 class="font-bold text-brand-red text-xl mb-3">Chirurgie & implanturi</h3>
+                    <p class="text-sm text-gray-700 leading-relaxed max-w-xs font-medium">Tratamente complexe, extracții sigure și implanturi premium.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="despre-noi" class="container mx-auto px-8 md:px-20 lg:px-32 py-16">
+        <div class="bg-brand-cream rounded-[3rem] overflow-hidden flex flex-col md:flex-row items-center shadow-sm border border-gray-100">
+            <div class="p-10 md:p-16 md:w-1/2">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-red mb-6">Zâmbete sănătoase care se văd în viața de zi cu zi</h2>
+                <p class="text-gray-700 font-medium mb-8 leading-relaxed">Nu tratăm doar durerea pe moment. Construim un zâmbet sănătos pe termen lung prin planuri de tratament personalizate și îngrijire preventivă.</p>
+                <ul class="space-y-4 mb-10 text-gray-800 font-semibold">
+                    <li class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-brand-red shadow-sm flex-shrink-0">
+                            <i class="fa-solid fa-check text-sm"></i>
+                        </div>
+                        Evaluare completă și plan personalizat
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-brand-red shadow-sm flex-shrink-0">
+                            <i class="fa-solid fa-check text-sm"></i>
+                        </div>
+                        Tratamente ghidate, complet fără durere
+                    </li>
+                    <li class="flex items-center gap-4">
+                        <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-brand-red shadow-sm flex-shrink-0">
+                            <i class="fa-solid fa-check text-sm"></i>
+                        </div>
+                        Recomandări clare pentru acasă
+                    </li>
+                </ul>
+                <a href="#booking" class="bg-brand-red text-white px-8 py-3.5 rounded-full font-bold hover:bg-red-800 transition shadow-md inline-block">Programează o evaluare</a>
+            </div>
+            <!-- Mobile about image -->
+            <div class="w-full md:hidden h-[200px] bg-cover bg-center" style="background-image: url('about-mobile.jpg');"></div>
+            <!-- Desktop about image -->
+            <div class="hidden md:block md:w-1/2 h-auto min-h-[500px] bg-cover bg-center" style="background-image: url('about.jpg');"></div>
+        </div>
+    </section>
+
+    <section class="bg-brand-cream rounded-t-[3rem] md:rounded-t-[4rem] w-full pt-20 md:pt-28 pb-4 overflow-hidden relative" id="recenzii">
+        <div class="container mx-auto px-6 md:px-12 lg:px-24">
+            <h2 class="text-4xl font-extrabold text-brand-red text-center mb-16">Ce spun pacienții</h2>
+            
+            <div class="relative">
+                <button onclick="scrollReviews(-1)" class="absolute left-0 top-1/2 -translate-y-1/2 -ml-4 md:-ml-8 z-10 w-12 h-12 bg-white rounded-full flex items-center justify-center text-brand-red shadow-md hover:bg-brand-red hover:text-white transition border border-gray-100 hidden md:flex">
+                    <i class="fa-solid fa-chevron-left text-lg"></i>
+                </button>
+
+                <div class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-8 pb-8 px-2" id="reviewsTrack">
+                    <div class="snap-start min-w-[90vw] md:min-w-[calc(50%-1rem)] lg:min-w-[calc(33.333%-1.5rem)] bg-white p-10 md:p-12 rounded-[2rem] shadow-sm flex flex-col justify-between border border-gray-100 transition hover:-translate-y-1 hover:shadow-md">
+                        <div>
+                            <div class="flex gap-1 text-[#F2B94B] mb-4">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <h4 class="font-bold text-brand-red text-xl mb-4">Profesionalism și grijă</h4>
+                            <p class="text-gray-700 text-sm mb-4 leading-relaxed font-medium">A fost cea mai plăcută experiență la stomatolog. Am fost tratată cu multă grijă, iar echipa mi-a explicat fiecare pas al tratamentului.</p>
+                            <p class="text-gray-700 text-sm mb-8 leading-relaxed font-medium">M-au ajutat să îmi depășesc frica de dentist. Recomand cu încredere clinica Family Smile!</p>
+                        </div>
+                        <div class="flex items-center gap-4 mt-auto">
+                            <img src="https://i.pravatar.cc/100?img=5" alt="Pacient" class="w-14 h-14 rounded-full object-cover">
+                            <div>
+                                <p class="font-bold text-gray-900 text-sm">Maria A.</p>
+                                <p class="text-xs text-gray-500">Pacient</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="snap-start min-w-[90vw] md:min-w-[calc(50%-1rem)] lg:min-w-[calc(33.333%-1.5rem)] bg-white p-10 md:p-12 rounded-[2rem] shadow-sm flex flex-col justify-between border border-gray-100 transition hover:-translate-y-1 hover:shadow-md">
+                        <div>
+                            <div class="flex gap-1 text-[#F2B94B] mb-4">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <h4 class="font-bold text-brand-red text-xl mb-4">Tratamente fără durere</h4>
+                            <p class="text-gray-700 text-sm mb-4 leading-relaxed font-medium">Un cabinet extrem de curat și modern. Aparatura este de ultimă generație, iar tratamentele sunt cu adevărat fără durere.</p>
+                            <p class="text-gray-700 text-sm mb-8 leading-relaxed font-medium">Vă mulțumesc pentru zâmbetul minunat și pentru răbdarea acordată la fiecare vizită.</p>
+                        </div>
+                        <div class="flex items-center gap-4 mt-auto">
+                            <img src="https://i.pravatar.cc/100?img=11" alt="Pacient" class="w-14 h-14 rounded-full object-cover">
+                            <div>
+                                <p class="font-bold text-gray-900 text-sm">Adrian M.</p>
+                                <p class="text-xs text-gray-500">Pacient</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="snap-start min-w-[90vw] md:min-w-[calc(50%-1rem)] lg:min-w-[calc(33.333%-1.5rem)] bg-white p-10 md:p-12 rounded-[2rem] shadow-sm flex flex-col justify-between border border-gray-100 transition hover:-translate-y-1 hover:shadow-md">
+                        <div>
+                            <div class="flex gap-1 text-[#F2B94B] mb-4">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <h4 class="font-bold text-brand-red text-xl mb-4">Perfect pentru copii</h4>
+                            <p class="text-gray-700 text-sm mb-4 leading-relaxed font-medium">Am venit cu cei mici și au fost fascinați. Medicii știu cum să comunice cu copiii și fac vizita la stomatolog să pară o joacă.</p>
+                            <p class="text-gray-700 text-sm mb-8 leading-relaxed font-medium">Acum copiii mei chiar așteaptă cu nerăbdare următorul control. Servicii de nota 10!</p>
+                        </div>
+                        <div class="flex items-center gap-4 mt-auto">
+                            <img src="https://i.pravatar.cc/100?img=1" alt="Pacient" class="w-14 h-14 rounded-full object-cover">
+                            <div>
+                                <p class="font-bold text-gray-900 text-sm">Bogdan R.</p>
+                                <p class="text-xs text-gray-500">Pacient</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="snap-start min-w-[90vw] md:min-w-[calc(50%-1rem)] lg:min-w-[calc(33.333%-1.5rem)] bg-white p-10 md:p-12 rounded-[2rem] shadow-sm flex flex-col justify-between border border-gray-100 transition hover:-translate-y-1 hover:shadow-md">
+                        <div>
+                            <div class="flex gap-1 text-[#F2B94B] mb-4">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <h4 class="font-bold text-brand-red text-xl mb-4">Rapid și eficient</h4>
+                            <p class="text-gray-700 text-sm mb-4 leading-relaxed font-medium">Am avut o urgență și m-au primit imediat. Problema a fost rezolvată rapid, cu mult profesionalism și empatie.</p>
+                            <p class="text-gray-700 text-sm mb-8 leading-relaxed font-medium">Prețurile sunt corecte, iar serviciile impecabile. Voi reveni cu siguranță.</p>
+                        </div>
+                        <div class="flex items-center gap-4 mt-auto">
+                            <img src="https://i.pravatar.cc/100?img=32" alt="Pacient" class="w-14 h-14 rounded-full object-cover">
+                            <div>
+                                <p class="font-bold text-gray-900 text-sm">Elena P.</p>
+                                <p class="text-xs text-gray-500">Pacient</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="scrollReviews(1)" class="absolute right-0 top-1/2 -translate-y-1/2 -mr-4 md:-mr-8 z-10 w-12 h-12 bg-white rounded-full flex items-center justify-center text-brand-red shadow-md hover:bg-brand-red hover:text-white transition border border-gray-100 hidden md:flex">
+                    <i class="fa-solid fa-chevron-right text-lg"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile pagination dots -->
+            <div class="flex md:hidden justify-center gap-2 mt-4" id="reviewDots">
+                <button onclick="scrollToReview(0)" class="w-2.5 h-2.5 rounded-full bg-brand-red transition-all duration-300" data-dot="0"></button>
+                <button onclick="scrollToReview(1)" class="w-2.5 h-2.5 rounded-full bg-gray-300 transition-all duration-300" data-dot="1"></button>
+                <button onclick="scrollToReview(2)" class="w-2.5 h-2.5 rounded-full bg-gray-300 transition-all duration-300" data-dot="2"></button>
+                <button onclick="scrollToReview(3)" class="w-2.5 h-2.5 rounded-full bg-gray-300 transition-all duration-300" data-dot="3"></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-brand-cream w-full pt-4 pb-16" id="contact">
+        <div class="container mx-auto px-6 md:px-12 lg:px-24">
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 bg-white rounded-[2.5rem] p-8 md:p-12 shadow-sm border border-gray-100">
+                
+                <div class="lg:col-span-2 flex flex-col justify-center">
+                    <h2 class="text-3xl font-extrabold text-brand-red mb-6">Contactează-ne</h2>
+                    <p class="text-gray-600 font-medium mb-10">Suntem aici pentru a te ajuta. Scrie-ne un mesaj sau sună-ne direct pentru o programare.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-cream text-brand-red flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-location-dot text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Locație clinică</h4>
+                                <p class="text-gray-600 text-sm mt-1">Galați, Țiglina I,<br>Str. Regiment 11 Siret, Nr 37,<br>Bloc C23, Scara 1, Parter</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-cream text-brand-red flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Telefon / urgențe</h4>
+                                <p class="text-gray-600 text-sm mt-1">0747 960 851</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-brand-cream text-brand-red flex items-center justify-center flex-shrink-0">
+                                <i class="fa-regular fa-clock text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900">Program</h4>
+                                <p class="text-gray-600 text-sm mt-1">L - V: 11:00 - 19:00<br>S - D: urgență stomatologică<br>prin programare</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <form class="space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Nume și prenume</label>
+                                <input type="text" placeholder="Ion Popescu" class="w-full h-[50px] px-4 rounded-xl border border-gray-200 bg-gray-50 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition" style="-webkit-appearance: none;">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-gray-700 mb-2">Telefon</label>
+                                <input type="tel" placeholder="07XX XXX XXX" class="w-full h-[50px] px-4 rounded-xl border border-gray-200 bg-gray-50 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition" style="-webkit-appearance: none;">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Adresa de email</label>
+                            <input type="email" placeholder="email@exemplu.ro" class="w-full h-[50px] px-4 rounded-xl border border-gray-200 bg-gray-50 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition" style="-webkit-appearance: none;">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2">Mesajul tău (opțional)</label>
+                            <textarea rows="4" placeholder="Cu ce te putem ajuta?" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-gray-50 focus:outline-none focus:border-brand-red focus:ring-1 focus:ring-brand-red transition resize-none" style="-webkit-appearance: none;"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-red text-white font-bold text-lg py-4 rounded-xl hover:bg-red-800 transition shadow-md">
+                            Trimite solicitarea
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="w-full h-[350px] md:h-[450px]">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2661.6108200635076!2d28.03423637610259!3d45.42626737107327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b6df2d5110c96b%3A0x92ae864f0cb43ce4!2sFamily%20Smile!5e1!3m2!1sro!2sro!4v1771494256669!5m2!1sro!2sro" class="w-full h-full border-0 opacity-90" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <footer class="bg-brand-red text-white pt-16 pb-10 rounded-t-[3rem] md:rounded-t-[4rem] relative overflow-hidden -mt-12 z-10">
+        
+        <img src="bottom logo.png" alt="Decorative watermark" class="absolute -bottom-16 -right-10 w-72 h-72 opacity-10 filter invert brightness-0 pointer-events-none">
+
+        <div class="container mx-auto px-8 md:px-20 lg:px-24 grid grid-cols-2 lg:grid-cols-4 gap-10 md:gap-16 mb-12 relative z-10">
+            <div class="col-span-2 lg:col-span-1">
+                <img src="clinica-dentara-logo-1.png" alt="Family Smile logo" class="h-10 filter invert brightness-0 mb-6">
+                <p class="text-white/80 text-sm leading-relaxed font-medium">Clinica ta stomatologică de încredere. Îngrijire modernă, echipă empatică și rezultate de excepție pentru întreaga familie.</p>
+            </div>
+            
+            <div>
+                <h3 class="font-bold text-lg mb-6">Navigare</h3>
+                <ul class="space-y-3 text-sm font-medium text-white/90">
+                    <li><a href="#servicii" class="hover:text-brand-cream transition">Serviciile noastre</a></li>
+                    <li><a href="#despre-noi" class="hover:text-brand-cream transition">Despre noi</a></li>
+                    <li><a href="#recenzii" class="hover:text-brand-cream transition">Recenzii pacienți</a></li>
+                    <li><a href="#" class="hover:text-brand-cream transition">Întrebări frecvente</a></li>
+                    <li><a href="#" class="hover:text-brand-cream transition">Politica GDPR</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 class="font-bold text-lg mb-6">Contact</h3>
+                <ul class="space-y-4 text-sm font-medium text-white/90">
+                    <li class="flex items-start gap-3">
+                        <i class="fa-solid fa-location-dot mt-1 text-white/70"></i>
+                        <span>Galați, Țiglina I,<br>Str. Regiment 11 Siret, Nr 37,<br>Bloc C23, Scara 1, Parter</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-phone text-white/70"></i>
+                        <a href="tel:0747960851" class="hover:underline">0747 960 851</a>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fa-solid fa-envelope text-white/70"></i>
+                        <a href="mailto:office@galati-dentist.ro" class="hover:underline">office@galati-dentist.ro</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="col-span-2 lg:col-span-1">
+                <h3 class="font-bold text-lg mb-6">Program</h3>
+                <ul class="space-y-3 text-sm font-medium text-white/90">
+                    <li class="flex justify-between border-b border-white/10 pb-2">
+                        <span>Luni - vineri</span>
+                        <span>11:00 - 19:00</span>
+                    </li>
+                    <li class="flex justify-between pb-2">
+                        <span>Sâmbătă - duminică</span>
+                        <span class="text-right">urgență stomatologică<br>prin programare</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-8 md:px-20 lg:px-24 pt-8 border-t border-white/20 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm gap-6 mb-6">
+                <p class="font-medium text-white/90">© 2026 Family Smile Dental Clinic. Toate drepturile rezervate.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white text-white hover:text-brand-red transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white text-white hover:text-brand-red transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white text-white hover:text-brand-red transition"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="text-center pt-6 border-t border-white/10 flex flex-col items-center justify-center gap-2">
+                <a href="https://sky.ro" target="_blank" class="flex items-center gap-2 text-white/60 hover:text-white transition text-xs">
+                    <span>Concept demo dezvoltat de</span>
+                    <img src="skyro.png" alt="SKY.RO" class="h-4">
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/40720088880" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </a>
+
+    <script>
+        function scrollReviews(direction) {
+            const track = document.getElementById('reviewsTrack');
+            const card = track.firstElementChild;
+            const scrollAmount = card.offsetWidth + 32; 
+            
+            track.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+        
+        function scrollToReview(index) {
+            const track = document.getElementById('reviewsTrack');
+            const cards = track.children;
+            if (cards[index]) {
+                const scrollAmount = cards[index].offsetLeft - track.offsetLeft;
+                track.scrollTo({
+                    left: scrollAmount,
+                    behavior: 'smooth'
+                });
+            }
+        }
+        
+        function updateReviewDots() {
+            const track = document.getElementById('reviewsTrack');
+            const dots = document.querySelectorAll('#reviewDots button');
+            const cards = track.children;
+            
+            if (cards.length === 0) return;
+            
+            const cardWidth = cards[0].offsetWidth + 32;
+            const scrollPosition = track.scrollLeft;
+            const activeIndex = Math.round(scrollPosition / cardWidth);
+            
+            dots.forEach((dot, index) => {
+                if (index === activeIndex) {
+                    dot.classList.remove('bg-gray-300');
+                    dot.classList.add('bg-brand-red');
+                } else {
+                    dot.classList.remove('bg-brand-red');
+                    dot.classList.add('bg-gray-300');
+                }
+            });
+        }
+        
+        // Initialize scroll listener for dots
+        document.addEventListener('DOMContentLoaded', function() {
+            const track = document.getElementById('reviewsTrack');
+            if (track) {
+                track.addEventListener('scroll', updateReviewDots);
+            }
+        });
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+    </script>
+</body>
+</html>
